@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Unlock My Heart 💖</title>
+    
+    <!-- Tailwind CSS for layout and utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Hind Siliguri for clean Bengali typography & Pacifico for decorative accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Typography & Theme Variables */
+        :root {
+            --primary-rose: #e11d48;
+            --soft-pink: #ffe4e6;
+            --warm-cream: #fff1f2;
+            --gold-accent: #f59e0b;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fecdd3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-cursive {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Floating Background Hearts Animation */
+        .bg-heart {
+            position: fixed;
+            bottom: -10vh;
+            font-size: 1.5rem;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.4;
+            }
+            80% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px -15px rgba(225, 29, 72, 0.18);
+        }
+
+        /* Game Button Styling */
+        .btn-love {
+            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.45);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-love:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.55);
+        }
+
+        .btn-love:active {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        /* Level 1 Canvas Area - Prevent mobile scrolling during touch drag */
+        #game-canvas {
+            touch-action: none;
+            background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,228,230,0.8) 100%);
+            border-radius: 1.25rem;
+            border: 2px dashed #fda4af;
+        }
+
+        /* Level 2: 3D Memory Card Flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .memory-card.flipped .memory-card-inner,
+        .memory-card.matched .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .memory-card-front {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            color: white;
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+        }
+
+        .memory-card-back {
+            background: white;
+            border: 2px solid #fecdd3;
+            transform: rotateY(180deg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .memory-card.matched .memory-card-back {
+            background: #fff1f2;
+            border-color: #f43f5e;
+            animation: pulseMatch 0.5s ease;
+        }
+
+        @keyframes pulseMatch {
+            0%, 100% { transform: rotateY(180deg) scale(1); }
+            50% { transform: rotateY(180deg) scale(1.1); }
+        }
+
+        /* Level 3: Heart Lock Shake & Glow */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.12); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.08); }
+            60% { transform: scale(1); }
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 1.8s infinite;
+        }
+
+        @keyframes shakeBox {
+            0%, 100% { transform: rotate(0deg) scale(1.05); }
+            20% { transform: rotate(-8deg) scale(1.1); }
+            40% { transform: rotate(8deg) scale(1.1); }
+            60% { transform: rotate(-6deg) scale(1.08); }
+            80% { transform: rotate(6deg) scale(1.08); }
+        }
+
+        .shake-tap {
+            animation: shakeBox 0.45s ease-in-out;
+        }
+
+        /* Smooth Fade In */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 relative text-slate-800">
+
+    <!-- Floating Background Hearts Container -->
+    <div id="floating-hearts-container"></div>
+
+    <!-- Confetti Overlay Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Floating Controls (Sound & Customize) -->
+    <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+        <button id="sound-toggle-btn" onclick="toggleAudio()" title="Sound On/Off"
+            class="w-10 h-10 rounded-full bg-white/90 shadow-md flex items-center justify-center text-rose-600 hover:bg-rose-50 transition active:scale-95">
+            <span id="sound-icon" class="text-lg">🔇</span>
+        </button>
+        <button onclick="openCustomizeModal()" title="Customize Name & Message"
+            class="w-10 h-10 rounded-full bg-white/90 shadow-md flex items-center justify-center text-rose-600 hover:bg-rose-50 transition active:scale-95">
+            <span class="text-lg">⚙️</span>
+        </button>
+    </div>
+
+    <!-- Progress Indicator Pill (Visible during levels) -->
+    <div id="progress-header" class="hidden fixed top-4 left-4 z-30 bg-white/90 backdrop-blur px-3.5 py-1.5 rounded-full shadow-sm border border-rose-100 flex items-center gap-2 text-xs sm:text-sm font-semibold text-rose-700">
+        <span id="step-indicator">লেভেল ১ / ৩</span>
+        <div class="flex gap-1">
+            <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-rose-200"></span>
+            <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-rose-200"></span>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="w-full max-w-md z-10 my-auto">
+
+        <!-- ==================== SCREEN 0: START SCREEN ==================== -->
+        <section id="screen-start" class="glass-card rounded-3xl p-7 sm:p-8 text-center fade-in">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-rose-100 flex items-center justify-center shadow-inner animate-heartbeat">
+                <span class="text-4xl">💖</span>
+            </div>
+            
+            <h1 class="font-cursive text-3xl sm:text-4xl text-rose-600 mb-2 tracking-wide">
+                Unlock My Heart
+            </h1>
+            
+            <p id="start-greeting" class="text-lg font-semibold text-slate-700 mb-1">
+                হ্যালো প্রিয়! ✨
+            </p>
+            <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                তোমার জন্য ছোট্ট একটি সারপ্রাইজ লুকানো আছে। সারপ্রাইজটি আনলক করতে সহজ ৩টি লেভেল পার করতে হবে!
+            </p>
+
+            <div class="bg-rose-50/80 rounded-2xl p-3.5 mb-6 border border-rose-100 text-xs sm:text-sm text-rose-800 flex items-center justify-around">
+                <span>🎯 ৩টি ছোট লেভেল</span>
+                <span>•</span>
+                <span>🔑 ১টি সিক্রেট চাবি</span>
+            </div>
+
+            <button onclick="startGame()" class="btn-love w-full py-3.5 px-6 rounded-2xl text-white font-bold text-lg tracking-wide flex items-center justify-center gap-2">
+                <span>খেলা শুরু করো</span>
+                <span>🚀</span>
+            </button>
+        </section>
+
+        <!-- ==================== SCREEN 1: LEVEL 1 (CATCH THE HEARTS) ==================== -->
+        <section id="screen-level-1" class="hidden glass-card rounded-3xl p-5 sm:p-6 text-center fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <div class="text-left">
+                    <h2 class="text-lg sm:text-xl font-bold text-rose-600">লেভেল ১: ভালোবাসা সংগ্রহ 💕</h2>
+                    <p class="text-xs text-slate-500">আঙুল বা মাউস দিয়ে বাস্কেট সরিয়ে ৮টি হার্ট ধরো!</p>
+                </div>
+                <div class="bg-rose-100 text-rose-700 font-bold px-3.5 py-1.5 rounded-xl text-sm shadow-sm">
+                    ❤️ <span id="l1-score">0</span> / 8
+                </div>
+            </div>
+
+            <!-- Toast feedback for playful obstacles -->
+            <div class="h-6 mb-1 flex items-center justify-center">
+                <span id="l1-feedback" class="text-xs font-semibold text-rose-500 transition-opacity opacity-0">
+                    উপস! রাগ ধরা যাবে না 😜
+                </span>
+            </div>
+
+            <!-- Interactive Game Canvas -->
+            <div class="relative w-full h-80 sm:h-96 overflow-hidden rounded-2xl">
+                <canvas id="game-canvas" class="w-full h-full block"></canvas>
+            </div>
+        </section>
+
+        <!-- ==================== HOOK SCREEN 1 -> 2 ==================== -->
+        <section id="screen-hook-1" class="hidden glass-card rounded-3xl p-7 text-center fade-in">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center shadow-md">
+                <span class="text-4xl animate-bounce">🔑</span>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold mb-2">
+                লেভেল ১ কমপ্লিট!
+            </span>
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">
+                তুমি প্রথম চাবিটি পেয়েছো! ✨
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                দারুণ খেলেছো! তবে আসল সারপ্রাইজটা এখনো তালাবদ্ধ... পরের দরজাটি খুলতে নিচের বাটনে চাপ দাও।
+            </p>
+            <button onclick="startLevel2()" class="btn-love w-full py-3.5 px-6 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-2">
+                <span>পরবর্তী লেভেল (Level 2)</span>
+                <span>➡️</span>
+            </button>
+        </section>
+
+        <!-- ==================== SCREEN 2: LEVEL 2 (MEMORY MATCH) ==================== -->
+        <section id="screen-level-2" class="hidden glass-card rounded-3xl p-5 sm:p-6 text-center fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <div class="text-left">
+                    <h2 class="text-lg sm:text-xl font-bold text-rose-600">লেভেল ২: মেমোরি ম্যাচ 🃏</h2>
+                    <p class="text-xs text-slate-500">একই রকম কার্ডের জোড়া মেলাও</p>
+                </div>
+                <div class="bg-rose-100 text-rose-700 font-bold px-3.5 py-1.5 rounded-xl text-sm">
+                    জোড়া: <span id="l2-pairs">0</span> / 6
+                </div>
+            </div>
+
+            <!-- 3x4 Grid for 12 Cards -->
+            <div id="memory-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3 aspect-[3/3.4] w-full max-w-xs mx-auto">
+                <!-- Cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== HOOK SCREEN 2 -> 3 ==================== -->
+        <section id="screen-hook-2" class="hidden glass-card rounded-3xl p-7 text-center fade-in">
+            <div class="w-24 h-24 mx-auto mb-4 rounded-3xl bg-gradient-to-br from-rose-100 to-amber-100 border-2 border-rose-300 flex items-center justify-center shadow-lg animate-heartbeat">
+                <span class="text-5xl">🎁</span>
+            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-2">
+                লেভেল ২ কমপ্লিট!
+            </span>
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">
+                আর মাত্র ১টি ধাপ বাকি! 💓
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                সবগুলো বাধা পার করে তুমি একদম শেষ প্রান্তে চলে এসেছো। ফাইনাল লক খুলতে প্রস্তুত?
+            </p>
+            <button onclick="startLevel3()" class="btn-love w-full py-3.5 px-6 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-2">
+                <span>ফাইনাল আনলক (Level 3)</span>
+                <span>✨</span>
+            </button>
+        </section>
+
+        <!-- ==================== SCREEN 3: LEVEL 3 (TAP TO UNLOCK) ==================== -->
+        <section id="screen-level-3" class="hidden glass-card rounded-3xl p-7 sm:p-8 text-center fade-in">
+            <h2 class="text-xl sm:text-2xl font-bold text-rose-600 mb-1">
+                ফাইনাল লক ✨
+            </h2>
+            <p id="l3-instruction" class="text-slate-600 text-sm sm:text-base mb-6">
+                বক্সটি খুলতে এর ওপর <strong>৩ বার</strong> ট্যাপ করো!
+            </p>
+
+            <!-- Interactive Magic Lock Box -->
+            <div class="my-6 flex flex-col items-center justify-center">
+                <button id="magic-lock-btn" onclick="handleLockTap()" 
+                    class="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-400 p-1.5 shadow-2xl shadow-rose-400/50 transition-transform active:scale-90 focus:outline-none">
+                    <div class="w-full h-full rounded-full bg-white flex flex-col items-center justify-center relative overflow-hidden">
+                        <span id="lock-emoji" class="text-6xl sm:text-7xl transition-transform duration-300">🔒</span>
+                        <span id="tap-counter-badge" class="mt-1 text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">
+                            ০ / ৩ ট্যাপ
+                        </span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Progress bar for 3 taps -->
+            <div class="w-full bg-rose-100 h-2.5 rounded-full overflow-hidden max-w-xs mx-auto mb-3">
+                <div id="l3-progress-bar" class="bg-gradient-to-r from-rose-500 to-amber-400 h-full w-0 transition-all duration-300 rounded-full"></div>
+            </div>
+
+            <p id="l3-teaser" class="text-sm font-medium text-rose-600 h-6">
+                হৃদয়ের দরজা ঠিক তোমার সামনে...
+            </p>
+        </section>
+
+        <!-- ==================== SCREEN 4: THE BIG PROPOSAL ==================== -->
+        <section id="screen-proposal" class="hidden glass-card rounded-3xl p-6 sm:p-8 text-center fade-in relative overflow-visible">
+            <div class="text-5xl mb-3 animate-bounce">💌</div>
+            
+            <h3 id="proposal-salutation" class="text-xl sm:text-2xl font-bold text-rose-600 mb-3">
+                প্রিয়,
+            </h3>
+
+            <div class="bg-white/80 rounded-2xl p-4 sm:p-5 border border-rose-100 shadow-inner mb-6">
+                <p id="proposal-body" class="text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
+                    তোমার সাথে কাটানো প্রতিটা মুহূর্ত আমার কাছে অনেক স্পেশাল। তুমি পাশে থাকলে সাধারণ দিনগুলোও অসাধারণ হয়ে যায়। আমি সারাজীবন এভাবেই তোমার হাত ধরে পাশে থাকতে চাই। তুমি কি আমার জীবনের সবচেয়ে সুন্দর গল্পের সঙ্গী হবে? ❤️
+                </p>
+            </div>
+
+            <!-- Playful No Button Tooltip -->
+            <div class="h-6 mb-2">
+                <span id="no-btn-message" class="text-xs sm:text-sm font-semibold text-rose-500 transition-opacity opacity-0">
+                    এই অপশনটা কাজ করবে না! 😜
+                </span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 relative min-h-[56px]">
+                <button onclick="acceptProposal()" 
+                    class="btn-love w-full sm:w-auto flex-1 py-3.5 px-6 rounded-2xl text-white font-bold text-lg shadow-lg z-10">
+                    হ্যাঁ, অবশ্যই! 💖
+                </button>
+
+                <button id="no-btn" onmouseover="dodgeNoButton()" onclick="dodgeNoButton()" ontouchstart="dodgeNoButton()"
+                    class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-slate-200 text-slate-600 font-semibold text-base hover:bg-slate-300 transition-all duration-200">
+                    না 🙈
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 5: CELEBRATION (YES CLICKED) ==================== -->
+        <section id="screen-celebration" class="hidden glass-card rounded-3xl p-7 sm:p-8 text-center fade-in">
+            <div class="text-6xl mb-3 animate-heartbeat">💑🎉</div>
+            
+            <h2 class="text-2xl sm:text-3xl font-bold text-rose-600 mb-2">
+                ইয়ে! আমি জানতাম! ❤️
+            </h2>
+            
+            <p id="celebration-text" class="text-slate-700 text-base sm:text-lg mb-6 leading-relaxed">
+                তুমি আমাকে পৃথিবীর সবচেয়ে সুখী মানুষ করে দিলে! আমাদের নতুন গল্পের শুরু এখান থেকেই। ✨
+            </p>
+
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 mb-6">
+                <p class="text-xs text-rose-500 font-semibold uppercase tracking-wider mb-1">সারপ্রাইজ আনলকড</p>
+                <p class="text-sm font-bold text-slate-800">💍 Forever & Always Together 💖</p>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+                <button onclick="copyReplyMessage()" id="copy-btn"
+                    class="btn-love w-full py-3 px-5 rounded-2xl text-white font-bold text-base flex items-center justify-center gap-2">
+                    <span>উত্তরটি কপি করে পাঠাও</span>
+                    <span>📋</span>
+                </button>
+                <button onclick="resetGame()" 
+                    class="w-full py-2.5 px-4 rounded-xl text-rose-600 text-sm font-semibold hover:bg-rose-50 transition">
+                    আবার খেলো 🔄
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== CUSTOMIZATION MODAL ==================== -->
+    <div id="customize-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-800">গেম কাস্টমাইজ করুন ⚙️</h3>
+                <button onclick="closeCustomizeModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+            </div>
+            
+            <p class="text-xs text-slate-500 mb-4">
+                আপনার প্রিয় মানুষের নাম এবং প্রপোজাল মেসেজ পরিবর্তন করে গেমটি পার্সোনালাইজ করুন:
+            </p>
+
+            <div class="space-y-4 text-left">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">তার নাম বা ডাকনাম</label>
+                    <input id="input-partner-name" type="text" placeholder="যেমন: তানহা / জানপাখি" 
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:border-rose-500 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">প্রপোজাল মেসেজ</label>
+                    <textarea id="input-proposal-msg" rows="4" 
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:border-rose-500 text-sm"></textarea>
+                </div>
+            </div>
+
+            <div class="mt-6 flex gap-2">
+                <button onclick="closeCustomizeModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-sm">
+                    বাতিল
+                </button>
+                <button onclick="saveCustomization()" class="flex-1 py-2.5 rounded-xl btn-love text-white font-bold text-sm">
+                    সেভ করুন ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. STATE & CONFIGURATION
+           ========================================================================== */
+        const state = {
+            partnerName: "প্রিয়",
+            proposalMessage: "তোমার সাথে কাটানো প্রতিটা মুহূর্ত আমার কাছে অনেক স্পেশাল। তুমি পাশে থাকলে সাধারণ দিনগুলোও অসাধারণ হয়ে যায়। আমি সারাজীবন এভাবেই তোমার হাত ধরে পাশে থাকতে চাই। তুমি কি আমার জীবনের সবচেয়ে সুন্দর গল্পের সঙ্গী হবে? ❤️",
+            soundEnabled: false,
+            currentScreen: 'screen-start'
+        };
+
+        // Load saved customization from localStorage if available
+        try {
+            const savedName = localStorage.getItem('proposal_partner_name');
+            const savedMsg = localStorage.getItem('proposal_custom_msg');
+            if (savedName) state.partnerName = savedName;
+            if (savedMsg) state.proposalMessage = savedMsg;
+        } catch (e) {
+            console.warn("Storage access unavailable:", e);
+        }
+
+        function applyPersonalization() {
+            const name = state.partnerName.trim() || "প্রিয়";
+            document.getElementById('start-greeting').textContent = `হ্যালো ${name}! ✨`;
+            document.getElementById('proposal-salutation').textContent = `${name},`;
+            document.getElementById('proposal-body').textContent = state.proposalMessage;
+        }
+
+        /* ==========================================================================
+           2. WEB AUDIO API SYNTHESIZER (No external audio files needed)
+           ========================================================================== */
+        let audioCtx = null;
+        let bgmInterval = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.25, volume = 0.12, delay = 0) {
+            if (!state.soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + delay + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playSoundEffect(effect) {
+            if (!state.soundEnabled) return;
+            switch (effect) {
+                case 'catch':
+                    playTone(587.33, 'sine', 0.18, 0.12, 0);    // D5
+                    playTone(880.00, 'sine', 0.22, 0.12, 0.07); // A5
+                    break;
+                case 'oops':
+                    playTone(220, 'triangle', 0.2, 0.1, 0);
+                    playTone(185, 'triangle', 0.25, 0.1, 0.1);
+                    break;
+                case 'flip':
+                    playTone(440, 'sine', 0.1, 0.08, 0);
+                    break;
+                case 'match':
+                    playTone(523.25, 'sine', 0.18, 0.12, 0);    // C5
+                    playTone(659.25, 'sine', 0.18, 0.12, 0.08); // E5
+                    playTone(783.99, 'sine', 0.28, 0.12, 0.16); // G5
+                    break;
+                case 'levelUp':
+                    [523.25, 659.25, 783.99, 1046.50].forEach((note, i) => {
+                        playTone(note, 'sine', 0.3, 0.13, i * 0.1);
+                    });
+                    break;
+                case 'tapLock':
+                    playTone(440 + l3Taps * 140, 'sine', 0.3, 0.15, 0);
+                    break;
+                case 'celebrate':
+                    const melody = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    melody.forEach((note, i) => {
+                        playTone(note, 'triangle', 0.35, 0.15, i * 0.13);
+                    });
+                    break;
+            }
+        }
+
+        function startSoftBgm() {
+            if (bgmInterval) clearInterval(bgmInterval);
+            // Gentle romantic music-box arpeggio loop
+            const notes = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 783.99];
+            let step = 0;
+            bgmInterval = setInterval(() => {
+                if (state.soundEnabled) {
+                    playTone(notes[step % notes.length], 'sine', 0.6, 0.035, 0);
+                    step++;
+                }
+            }, 650);
+        }
+
+        function toggleAudio() {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (state.soundEnabled) {
+                initAudio();
+                icon.textContent = '🔊';
+                playSoundEffect('catch');
+                startSoftBgm();
+            } else {
+                icon.textContent = '🔇';
+            }
+        }
+
+        /* ==========================================================================
+           3. BACKGROUND FLOATING HEARTS
+           ========================================================================== */
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts-container');
+            const emojis = ['❤️', '💖', '💕', '🌸', '✨'];
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('div');
+                el.className = 'bg-heart';
+                el.textContent = emojis[i % emojis.length];
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.animationDuration = `${8 + Math.random() * 10}s`;
+                el.style.animationDelay = `${Math.random() * 8}s`;
+                el.style.fontSize = `${1 + Math.random() * 1.2}rem`;
+                container.appendChild(el);
+            }
+        }
+
+        /* ==========================================================================
+           4. SCREEN NAVIGATION & PROGRESS HEADER
+           ========================================================================== */
+        function showScreen(screenId, levelNum = 0) {
+            const sections = document.querySelectorAll('main > section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+            
+            const target = document.getElementById(screenId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            state.currentScreen = screenId;
+
+            const header = document.getElementById('progress-header');
+            if (levelNum > 0 && levelNum <= 3) {
+                header.classList.remove('hidden');
+                const bnDigits = ['০', '১', '২', '৩'];
+                document.getElementById('step-indicator').textContent = `লেভেল ${bnDigits[levelNum]} / ৩`;
+                for (let i = 1; i <= 3; i++) {
+                    const dot = document.getElementById(`dot-${i}`);
+                    dot.className = i <= levelNum 
+                        ? 'w-2.5 h-2.5 rounded-full bg-rose-500 transition-colors' 
+                        : 'w-2.5 h-2.5 rounded-full bg-rose-200 transition-colors';
+                }
+            } else {
+                header.classList.add('hidden');
+            }
+        }
+
+        function startGame() {
+            // Automatically enable pleasant sound on first user interaction if desired
+            if (!state.soundEnabled) {
+                toggleAudio();
+            }
+            startLevel1();
+        }
+
+        /* ==========================================================================
+           5. LEVEL 1: CATCH THE HEARTS (CANVAS MINI-GAME)
+           ========================================================================== */
+        let l1AnimationId = null;
+        let l1Score = 0;
+        const L1_TARGET = 8;
+        let basket = { x: 150, y: 260, width: 72, height: 42 };
+        let fallingItems = [];
+        let lastSpawnTime = 0;
+
+        function startLevel1() {
+            l1Score = 0;
+            fallingItems = [];
+            document.getElementById('l1-score').textContent = '0';
+            showScreen('screen-level-1', 1);
+
+            const canvas = document.getElementById('game-canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Responsive Canvas Sizing
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                basket.y = canvas.height - 52;
+                basket.x = Math.min(Math.max(basket.x, basket.width / 2), canvas.width - basket.width / 2);
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Pointer/Touch movement handler
+            function moveBasket(clientX) {
+                const rect = canvas.getBoundingClientRect();
+                const relX = clientX - rect.left;
+                basket.x = Math.max(basket.width / 2, Math.min(canvas.width - basket.width / 2, relX));
+            }
+
+            canvas.onmousemove = (e) => moveBasket(e.clientX);
+            canvas.ontouchmove = (e) => {
+                e.preventDefault();
+                if (e.touches.length > 0) {
+                    moveBasket(e.touches[0].clientX);
+                }
+            };
+            canvas.ontouchstart = (e) => {
+                if (e.touches.length > 0) {
+                    moveBasket(e.touches[0].clientX);
+                }
+            };
+
+            function spawnItem() {
+                const goodEmojis = ['❤️', '💖', '🌹', '✨', '💕'];
+                const badEmojis = ['😠', '💔'];
+                // 80% good hearts, 20% playful obstacles
+                const isGood = Math.random() < 0.8;
+                const emoji = isGood 
+                    ? goodEmojis[Math.floor(Math.random() * goodEmojis.length)]
+                    : badEmojis[Math.floor(Math.random() * badEmojis.length)];
+
+                fallingItems.push({
+                    x: 25 + Math.random() * (canvas.width - 50),
+                    y: -30,
+                    speed: 2.6 + Math.random() * 1.8,
+                    emoji: emoji,
+                    isGood: isGood,
+                    size: 28
+                });
+            }
+
+            function triggerL1Feedback(msg) {
+                const fb = document.getElementById('l1-feedback');
+                fb.textContent = msg;
+                fb.style.opacity = '1';
+                setTimeout(() => { fb.style.opacity = '0'; }, 1100);
+            }
+
+            function gameLoop(timestamp) {
+                if (state.currentScreen !== 'screen-level-1') return;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Spawn every 680ms
+                if (timestamp - lastSpawnTime > 680) {
+                    spawnItem();
+                    lastSpawnTime = timestamp;
+                }
+
+                // Draw Basket (Cute Glowing Heart Catcher)
+                ctx.save();
+                ctx.font = '42px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('🧺', basket.x, basket.y);
+                ctx.restore();
+
+                // Update & Draw Falling Items
+                for (let i = fallingItems.length - 1; i >= 0; i--) {
+                    const item = fallingItems[i];
+                    item.y += item.speed;
+
+                    ctx.font = `${item.size}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(item.emoji, item.x, item.y);
+
+                    // Collision Check
+                    const hitX = Math.abs(item.x - basket.x) < (basket.width * 0.58);
+                    const hitY = Math.abs(item.y - basket.y) < 30;
+
+                    if (hitX && hitY) {
+                        fallingItems.splice(i, 1);
+                        if (item.isGood) {
+                            l1Score++;
+                            document.getElementById('l1-score').textContent = l1Score;
+                            playSoundEffect('catch');
+
+                            if (l1Score >= L1_TARGET) {
+                                playSoundEffect('levelUp');
+                                setTimeout(() => showScreen('screen-hook-1', 1), 350);
+                                return;
+                            }
+                        } else {
+                            playSoundEffect('oops');
+                            triggerL1Feedback("উপস! রাগ ধরা যাবে না, শুধু ভালোবাসা ধরো 😜");
+                        }
+                        continue;
+                    }
+
+                    // Remove off-screen items
+                    if (item.y > canvas.height + 30) {
+                        fallingItems.splice(i, 1);
+                    }
+                }
+
+                l1AnimationId = requestAnimationFrame(gameLoop);
+            }
+
+            lastSpawnTime = performance.now();
+            l1AnimationId = requestAnimationFrame(gameLoop);
+        }
+
+        /* ==========================================================================
+           6. LEVEL 2: MEMORY CARD MATCH (3x4 GRID)
+           ========================================================================== */
+        let l2FlippedCards = [];
+        let l2MatchedPairs = 0;
+        let l2LockBoard = false;
+
+        function startLevel2() {
+            l2FlippedCards = [];
+            l2MatchedPairs = 0;
+            l2LockBoard = false;
+            document.getElementById('l2-pairs').textContent = '0';
+            showScreen('screen-level-2', 2);
+
+            const symbols = ['🌹', '💍', '🍫', '🧸', '💌', '💑'];
+            const deck = [...symbols, ...symbols];
+            // Fisher-Yates shuffle
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = '';
+
+            deck.forEach((symbol) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card perspective-1000 cursor-pointer';
+                card.dataset.symbol = symbol;
+
+                card.innerHTML = `
+                    <div class="memory-card-inner">
+                        <div class="memory-card-front text-2xl sm:text-3xl font-bold">
+                            💖
+                        </div>
+                        <div class="memory-card-back text-3xl sm:text-4xl">
+                            ${symbol}
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => handleCardFlip(card));
+                grid.appendChild(card);
+            });
+        }
+
+        function handleCardFlip(card) {
+            if (l2LockBoard) return;
+            if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+            playSoundEffect('flip');
+            card.classList.add('flipped');
+            l2FlippedCards.push(card);
+
+            if (l2FlippedCards.length === 2) {
+                l2LockBoard = true;
+                const [first, second] = l2FlippedCards;
+
+                if (first.dataset.symbol === second.dataset.symbol) {
+                    first.classList.add('matched');
+                    second.classList.add('matched');
+                    l2MatchedPairs++;
+                    document.getElementById('l2-pairs').textContent = l2MatchedPairs;
+                    playSoundEffect('match');
+                    l2FlippedCards = [];
+                    l2LockBoard = false;
+
+                    if (l2MatchedPairs === 6) {
+                        playSoundEffect('levelUp');
+                        setTimeout(() => showScreen('screen-hook-2', 2), 650);
+                    }
+                } else {
+                    setTimeout(() => {
+                        first.classList.remove('flipped');
+                        second.classList.remove('flipped');
+                        l2FlippedCards = [];
+                        l2LockBoard = false;
+                    }, 700);
+                }
+            }
+        }
+
+        /* ==========================================================================
+           7. LEVEL 3: FINAL UNLOCK (3 TAPS) & PROPOSAL REVEAL
+           ========================================================================== */
+        let l3Taps = 0;
+
+        function startLevel3() {
+            l3Taps = 0;
+            document.getElementById('lock-emoji').textContent = '🔒';
+            document.getElementById('tap-counter-badge').textContent = '০ / ৩ ট্যাপ';
+            document.getElementById('l3-progress-bar').style.width = '0%';
+            document.getElementById('l3-teaser').textContent = 'হৃদয়ের দরজা ঠিক তোমার সামনে...';
+            showScreen('screen-level-3', 3);
+        }
+
+        function handleLockTap() {
+            if (l3Taps >= 3) return;
+            l3Taps++;
+            playSoundEffect('tapLock');
+
+            const btn = document.getElementById('magic-lock-btn');
+            const emoji = document.getElementById('lock-emoji');
+            const badge = document.getElementById('tap-counter-badge');
+            const bar = document.getElementById('l3-progress-bar');
+            const teaser = document.getElementById('l3-teaser');
+
+            btn.classList.remove('shake-tap');
+            void btn.offsetWidth; // trigger reflow
+            btn.classList.add('shake-tap');
+
+            if (l3Taps === 1) {
+                badge.textContent = '১ / ৩ ট্যাপ';
+                bar.style.width = '33%';
+                teaser.textContent = 'তালাটা একটু নড়ে উঠেছে! আরও ট্যাপ করো... ✨';
+            } else if (l3Taps === 2) {
+                emoji.textContent = '🔐';
+                badge.textContent = '২ / ৩ ট্যাপ';
+                bar.style.width = '66%';
+                teaser.textContent = 'প্রায় খুলে গেছে! আর মাত্র ১ বার... 💓';
+            } else if (l3Taps === 3) {
+                emoji.textContent = '💖';
+                badge.textContent = '৩ / ৩ আনলকড!';
+                bar.style.width = '100%';
+                teaser.textContent = 'সারপ্রাইজ আনলক হয়েছে! 🎉';
+                playSoundEffect('celebrate');
+                launchConfetti(90);
+
+                setTimeout(() => {
+                    showScreen('screen-proposal', 0);
+                }, 650);
+            }
+        }
+
+        /* ==========================================================================
+           8. PROPOSAL INTERACTIONS (PLAYFUL "NO" BUTTON & CELEBRATION)
+           ========================================================================== */
+        const funnyNoPrompts = [
+            "এই বাটনটা নষ্ট! 😜",
+            "আবার ভাবো তো! ❤️",
+            "না বলার অপশন নেই! 🙈",
+            "ভুল বাটনে চাপ পড়ছে! 💕",
+            "হ্যাঁ বাটনটা অনেক সুন্দর, ওটায় চাপো! ✨"
+        ];
+        let noDodgeCount = 0;
+
+        function dodgeNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            const msgEl = document.getElementById('no-btn-message');
+
+            playSoundEffect('oops');
+
+            // Show playful message
+            msgEl.textContent = funnyNoPrompts[noDodgeCount % funnyNoPrompts.length];
+            msgEl.style.opacity = '1';
+            noDodgeCount++;
+
+            // Move button smoothly within safe bounds
+            const offsetX = (Math.random() - 0.5) * 160;
+            const offsetY = (Math.random() - 0.5) * 90;
+            noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        }
+
+        function acceptProposal() {
+            playSoundEffect('celebrate');
+            launchConfetti(180);
+            const name = state.partnerName.trim() || "প্রিয়";
+            document.getElementById('celebration-text').textContent = 
+                `${name}, তুমি আমাকে পৃথিবীর সবচেয়ে সুখী মানুষ করে দিলে! আমাদের নতুন গল্পের শুরু এখান থেকেই। ✨`;
+            showScreen('screen-celebration', 0);
+        }
+
+        function copyReplyMessage() {
+            const replyText = "হ্যাঁ, আমি রাজি! ❤️ তোমার এই সারপ্রাইজটা আমার দারুণ লেগেছে! 💖";
+            const tempInput = document.createElement('textarea');
+            tempInput.value = replyText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const copyBtn = document.getElementById('copy-btn');
+            copyBtn.innerHTML = `<span>মেসেজ কপি হয়েছে! এখন পেস্ট করো</span> <span>✅</span>`;
+            setTimeout(() => {
+                copyBtn.innerHTML = `<span>উত্তরটি কপি করে পাঠাও</span> <span>📋</span>`;
+            }, 2500);
+        }
+
+        function resetGame() {
+            noDodgeCount = 0;
+            const noBtn = document.getElementById('no-btn');
+            noBtn.style.transform = 'translate(0, 0)';
+            document.getElementById('no-btn-message').style.opacity = '0';
+            showScreen('screen-start', 0);
+        }
+
+        /* ==========================================================================
+           9. CUSTOMIZATION MODAL HANDLERS
+           ========================================================================== */
+        function openCustomizeModal() {
+            document.getElementById('input-partner-name').value = state.partnerName;
+            document.getElementById('input-proposal-msg').value = state.proposalMessage;
+            document.getElementById('customize-modal').classList.remove('hidden');
+        }
+
+        function closeCustomizeModal() {
+            document.getElementById('customize-modal').classList.add('hidden');
+        }
+
+        function saveCustomization() {
+            const newName = document.getElementById('input-partner-name').value.trim();
+            const newMsg = document.getElementById('input-proposal-msg').value.trim();
+
+            if (newName) state.partnerName = newName;
+            if (newMsg) state.proposalMessage = newMsg;
+
+            try {
+                localStorage.setItem('proposal_partner_name', state.partnerName);
+                localStorage.setItem('proposal_custom_msg', state.proposalMessage);
+            } catch (e) {}
+
+            applyPersonalization();
+            closeCustomizeModal();
+        }
+
+        /* ==========================================================================
+           10. CONFETTI CELEBRATION ENGINE
+           ========================================================================== */
+        function launchConfetti(count = 120) {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#f43f5e', '#fb7185', '#f59e0b', '#ec4899', '#a855f7', '#10b981'];
+            const particles = [];
+
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 120,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.8) * 16,
+                    size: 6 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12
+                });
+            }
+
+            function renderConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35; // gravity
+                    p.rotation += p.vRot;
+
+                    if (p.y < canvas.height + 20) {
+                        active = true;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rotation * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                        ctx.restore();
+                    }
+                });
+
+                if (active) {
+                    requestAnimationFrame(renderConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            requestAnimationFrame(renderConfetti);
+        }
+
+        // Initialize on load
+        window.onload = function () {
+            createFloatingHearts();
+            applyPersonalization();
+        };
+    </script>
+</body>
+</html>
